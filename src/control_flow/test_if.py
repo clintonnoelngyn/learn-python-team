@@ -24,6 +24,8 @@ def test_if_statement():
         conclusion = 'Number is greater than zero but less than one'
     elif number < 10:
         conclusion = 'Number is between one and ten...'
+    elif number == 10:
+        conclusion = 'Number equals ten'
     else:
         conclusion = 'Number bigger than or equal to one'
 
