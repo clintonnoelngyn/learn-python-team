@@ -98,3 +98,25 @@ def test_dictionary_get_and_update():
     student_grades.update({'bob': 78, 'carl': 91})
     assert student_grades == {'alice': 85, 'bob': 78, 'carl': 91}
     assert len(student_grades) == 3
+
+
+def test_dictionary_remove_entries():
+    """Removing dictionary entries"""
+
+    school_supplies = {
+        'pens': 10,
+        'pencils': 25,
+        'erasers': 5,
+    }
+
+    # The pop() method removes a key and returns its value.
+    assert school_supplies.pop('pencils') == 25
+    assert 'pencils' not in school_supplies
+
+    # If the key is missing, pop() returns the default value we give it.
+    assert school_supplies.pop('rulers', 0) == 0
+
+    # The clear() method removes every entry.
+    school_supplies.clear()
+    assert school_supplies == {}
+    assert len(school_supplies) == 0
