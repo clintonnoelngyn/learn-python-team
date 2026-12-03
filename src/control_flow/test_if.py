@@ -26,3 +26,40 @@ def test_if_statement():
         conclusion = 'Number bigger than or equal to one'
 
     assert conclusion == 'Number bigger than or equal to one'
+
+
+def test_nested_if():
+    """Demonstrate nested conditional statements."""
+
+    age = 20
+    has_license = True
+
+    if age >= 18:
+        if has_license:
+            result = 'Eligible to drive'
+        else:
+            result = 'License required'
+    else:
+        result = 'Not eligible to drive'
+
+    assert result == 'Eligible to drive'
+
+
+def test_multiple_elif():
+    """Demonstrate multiple elif branches using letter grades."""
+
+    score = 85
+
+    if score >= 90:
+        grade = 'A'
+    elif score >= 80:
+        grade = 'B'
+    elif score >= 70:
+        grade = 'C'
+    elif score >= 60:
+        grade = 'D'
+    else:
+        grade = 'F'
+
+    assert grade == 'B'
+    
