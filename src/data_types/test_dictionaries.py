@@ -20,6 +20,8 @@ Placing a comma-separated list of key:value pairs within the braces adds initial
 to the dictionary; this is also the way dictionaries are written on output.
 """
 
+import pytest
+
 
 def test_dictionary():
     """Dictionary"""
@@ -77,3 +79,50 @@ def test_dictionary():
     assert dictionary_for_string_keys['sape'] == 4139
     assert dictionary_for_string_keys['guido'] == 4127
     assert dictionary_for_string_keys['jack'] == 4098
+
+
+def test_dictionary_get_and_update():
+    """Getting and updating dictionary entries"""
+
+    student_grades = {
+        'alice': 85,
+        'bob': 72,
+    }
+
+    # The get() method returns the value of a key.
+    assert student_grades.get('alice') == 85
+
+    # If the key is missing, get() returns None or the default value we give it.
+    assert student_grades.get('carl') is None
+    assert student_grades.get('carl', 0) == 0
+
+    # The update() method changes existing keys and adds new ones.
+    student_grades.update({'bob': 78, 'carl': 91})
+    assert student_grades == {'alice': 85, 'bob': 78, 'carl': 91}
+    assert len(student_grades) == 3
+
+
+def test_dictionary_remove_entries():
+    """Removing dictionary entries"""
+
+    school_supplies = {
+        'pens': 10,
+        'pencils': 25,
+        'erasers': 5,
+    }
+
+    # The pop() method removes a key and returns its value.
+    assert school_supplies.pop('pencils') == 25
+    assert 'pencils' not in school_supplies
+
+    # If the key is missing, pop() returns the default value we give it.
+    assert school_supplies.pop('rulers', 0) == 0
+
+    # Without a default, pop() raises a KeyError for a missing key.
+    with pytest.raises(KeyError):
+        school_supplies.pop('rulers')
+
+    # The clear() method removes every entry.
+    school_supplies.clear()
+    assert school_supplies == {}
+    assert len(school_supplies) == 0
