@@ -27,6 +27,7 @@ def test_if_statement():
 
     assert conclusion == 'Number bigger than or equal to one'
 
+
 def test_nested_if():
     """Demonstrate nested conditional statements."""
 
@@ -42,6 +43,7 @@ def test_nested_if():
         result = 'Not eligible to drive'
 
     assert result == 'Eligible to drive'
+
 
 def test_multiple_elif():
     """Demonstrate multiple elif branches using letter grades."""
@@ -60,3 +62,4 @@ def test_multiple_elif():
         grade = 'F'
 
     assert grade == 'B'
+    
