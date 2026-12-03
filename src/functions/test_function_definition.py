@@ -158,6 +158,6 @@ def test_function_input_validation():
     assert get_average([2, 4, 6]) == 4
     assert get_average([5]) == 5
 
-    # pytest.raises checks that calling the function raises the error we expect.
-    with pytest.raises(ValueError):
+    # pytest.raises checks the error type, and match checks the error message.
+    with pytest.raises(ValueError, match='The list is empty'):
         get_average([])
