@@ -336,3 +336,19 @@ def test_nested_list_comprehensions():
         (3, 7, 11),
         (4, 8, 12),
     ]
+
+#adding new function (student (A) clinton)
+def test_list_sorting_with_key():
+    """Sorting lists with a key function.
+
+    sorted() returns a new sorted list and leaves the original unchanged.
+    The key parameter controls what each item is compared by.
+    """
+    words = ['banana', 'kiwi', 'apple', 'fig']
+
+    assert sorted(words) == ['apple', 'banana', 'fig', 'kiwi']
+    assert sorted(words, key=len) == ['fig', 'kiwi', 'apple', 'banana']
+    assert sorted(words, key=len, reverse=True) == ['banana', 'apple', 'kiwi', 'fig']
+
+    # The original list is not modified.
+    assert words == ['banana', 'kiwi', 'apple', 'fig']
