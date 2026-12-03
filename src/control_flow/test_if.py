@@ -42,3 +42,21 @@ def test_nested_if():
         result = 'Not eligible to drive'
 
     assert result == 'Eligible to drive'
+
+def test_multiple_elif():
+    """Demonstrate multiple elif branches using letter grades."""
+
+    score = 85
+
+    if score >= 90:
+        grade = 'A'
+    elif score >= 80:
+        grade = 'B'
+    elif score >= 70:
+        grade = 'C'
+    elif score >= 60:
+        grade = 'D'
+    else:
+        grade = 'F'
+
+    assert grade == 'B'
