@@ -8,6 +8,8 @@ parenthesized list of formal parameters. The statements that form the body of th
 the next line, and must be indented.
 """
 
+import pytest
+
 
 def fibonacci_function_example(number_limit):
     """Generate a Fibonacci series up to number_limit.
@@ -121,3 +123,41 @@ def test_function_definition():
     greet_with_closure = compose_greet_func_with_closure('John')
 
     assert greet_with_closure() == 'Hello there, John!'
+
+
+def test_function_return_values():
+    """Return values of a function"""
+
+    # A function can return more than one value. Python puts them together in a tuple.
+    def get_min_and_max(numbers):
+        return min(numbers), max(numbers)
+
+    assert get_min_and_max([4, 1, 9, 7]) == (1, 9)
+
+    # The returned tuple can be unpacked into separate variables.
+    smallest, largest = get_min_and_max([4, 1, 9, 7])
+    assert smallest == 1
+    assert largest == 9
+
+    # A function without a return statement gives back None.
+    def say_nothing():
+        pass
+
+    assert say_nothing() is None
+
+
+def test_function_input_validation():
+    """Checking the arguments of a function"""
+
+    # A function can check its arguments and raise an error when they are not valid.
+    def get_average(numbers):
+        if len(numbers) == 0:
+            raise ValueError('The list is empty')
+        return sum(numbers) / len(numbers)
+
+    assert get_average([2, 4, 6]) == 4
+    assert get_average([5]) == 5
+
+    # pytest.raises checks the error type, and match checks the error message.
+    with pytest.raises(ValueError, match='The list is empty'):
+        get_average([])
