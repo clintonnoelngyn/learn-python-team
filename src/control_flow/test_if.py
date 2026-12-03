@@ -26,3 +26,19 @@ def test_if_statement():
         conclusion = 'Number bigger than or equal to one'
 
     assert conclusion == 'Number bigger than or equal to one'
+
+def test_nested_if():
+    """Demonstrate nested conditional statements."""
+
+    age = 20
+    has_license = True
+
+    if age >= 18:
+        if has_license:
+            result = 'Eligible to drive'
+        else:
+            result = 'License required'
+    else:
+        result = 'Not eligible to drive'
+
+    assert result == 'Eligible to drive'
