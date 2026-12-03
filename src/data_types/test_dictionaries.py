@@ -77,3 +77,24 @@ def test_dictionary():
     assert dictionary_for_string_keys['sape'] == 4139
     assert dictionary_for_string_keys['guido'] == 4127
     assert dictionary_for_string_keys['jack'] == 4098
+
+
+def test_dictionary_get_and_update():
+    """Getting and updating dictionary entries"""
+
+    student_grades = {
+        'alice': 85,
+        'bob': 72,
+    }
+
+    # The get() method returns the value of a key.
+    assert student_grades.get('alice') == 85
+
+    # If the key is missing, get() returns None or the default value we give it.
+    assert student_grades.get('carl') is None
+    assert student_grades.get('carl', 0) == 0
+
+    # The update() method changes existing keys and adds new ones.
+    student_grades.update({'bob': 78, 'carl': 91})
+    assert student_grades == {'alice': 85, 'bob': 78, 'carl': 91}
+    assert len(student_grades) == 3
