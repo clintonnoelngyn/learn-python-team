@@ -48,7 +48,9 @@ def test_list_type():
     # the append() method
     cubes.append(216)  # add the cube of 6
     cubes.append(7 ** 3)  # and the cube of 7
-    assert cubes == [1, 8, 27, 64, 125, 216, 343]
+    cubes.append(8 ** 3)  # and the cubed of 8...
+    cubes.insert(0, 0)  # insert the cube of 0 at the front
+    assert cubes == [0, 1, 8, 27, 64, 125, 216, 343, 512]
 
     # Assignment to slices is also possible, and this can even change the size
     # of the list or clear it entirely:
