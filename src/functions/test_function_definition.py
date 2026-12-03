@@ -8,6 +8,8 @@ parenthesized list of formal parameters. The statements that form the body of th
 the next line, and must be indented.
 """
 
+import pytest
+
 
 def fibonacci_function_example(number_limit):
     """Generate a Fibonacci series up to number_limit.
@@ -142,3 +144,20 @@ def test_function_return_values():
         pass
 
     assert say_nothing() is None
+
+
+def test_function_input_validation():
+    """Checking the arguments of a function"""
+
+    # A function can check its arguments and raise an error when they are not valid.
+    def get_average(numbers):
+        if len(numbers) == 0:
+            raise ValueError('The list is empty')
+        return sum(numbers) / len(numbers)
+
+    assert get_average([2, 4, 6]) == 4
+    assert get_average([5]) == 5
+
+    # pytest.raises checks that calling the function raises the error we expect.
+    with pytest.raises(ValueError):
+        get_average([])
