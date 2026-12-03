@@ -20,6 +20,8 @@ Placing a comma-separated list of key:value pairs within the braces adds initial
 to the dictionary; this is also the way dictionaries are written on output.
 """
 
+import pytest
+
 
 def test_dictionary():
     """Dictionary"""
@@ -115,6 +117,10 @@ def test_dictionary_remove_entries():
 
     # If the key is missing, pop() returns the default value we give it.
     assert school_supplies.pop('rulers', 0) == 0
+
+    # Without a default, pop() raises a KeyError for a missing key.
+    with pytest.raises(KeyError):
+        school_supplies.pop('rulers')
 
     # The clear() method removes every entry.
     school_supplies.clear()
