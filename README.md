@@ -1,3 +1,10 @@
+> Maintained by Team [31] for [COMP354-a4]: 
+> Student A (clintonnoelngyn), 
+> Student B (milosjarcov), 
+> Student C (yoannanakhla7-ops).
+
+
+
 # Playground and Cheatsheet for Learning Python
 
 > 🇺🇦 UKRAINE [IS BEING ATTACKED](https://war.ukraine.ua/) BY RUSSIAN ARMY. CIVILIANS ARE GETTING KILLED. RESIDENTIAL AREAS ARE GETTING BOMBED.
