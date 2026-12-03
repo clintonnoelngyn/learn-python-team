@@ -121,3 +121,24 @@ def test_function_definition():
     greet_with_closure = compose_greet_func_with_closure('John')
 
     assert greet_with_closure() == 'Hello there, John!'
+
+
+def test_function_return_values():
+    """Return values of a function"""
+
+    # A function can return more than one value. Python puts them together in a tuple.
+    def get_min_and_max(numbers):
+        return min(numbers), max(numbers)
+
+    assert get_min_and_max([4, 1, 9, 7]) == (1, 9)
+
+    # The returned tuple can be unpacked into separate variables.
+    smallest, largest = get_min_and_max([4, 1, 9, 7])
+    assert smallest == 1
+    assert largest == 9
+
+    # A function without a return statement gives back None.
+    def say_nothing():
+        pass
+
+    assert say_nothing() is None
